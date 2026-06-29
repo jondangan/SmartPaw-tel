@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartPaw-Tel Data Dictionary</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #000;
+      padding: 40px;
+      background: #fff;
+    }
+
+    /* ── Cover / Title ──────────────────────────────── */
+    .cover {
+      text-align: center;
+      margin-bottom: 48px;
+      page-break-after: always;
+    }
+    .cover h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1a5276;
+      margin-bottom: 8px;
+    }
+    .cover h2 {
+      font-size: 16px;
+      font-weight: normal;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .cover .meta {
+      font-size: 12px;
+      color: #777;
+    }
+    .cover hr {
+      border: none;
+      border-top: 3px solid #2471a3;
+      margin: 16px auto;
+      width: 60%;
+    }
+
+    /* ── Section heading ────────────────────────────── */
+    .section-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1a5276;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #2471a3;
+      padding-bottom: 4px;
+    }
+
+    /* ── Table wrapper: avoid breaking mid-table ─────── */
+    .tbl-wrap {
+      page-break-inside: avoid;
+      margin-bottom: 28px;
+    }
+
+    /* ── Data Dictionary Table ──────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    /* Column widths */
+    col.col-name  { width: 18%; }
+    col.col-field { width: 22%; }
+    col.col-type  { width: 18%; }
+    col.col-desc  { width: 42%; }
+
+    /* Header row */
+    thead th {
+      background-color: #2471a3;
+      color: #fff;
+      font-weight: bold;
+      padding: 8px 10px;
+      border: 1px solid #1a5276;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    /* Collection-name cell (left, merged, blue) */
+    td.cname {
+      background-color: #5dade2;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      vertical-align: middle;
+      padding: 6px 8px;
+      border: 1px solid #2471a3;
+      font-size: 12px;
+    }
+
+    /* Data cells */
+    td.field, td.dtype, td.desc {
+      padding: 6px 10px;
+      border: 1px solid #aed6f1;
+      vertical-align: top;
+      font-size: 12px;
+      word-wrap: break-word;
+    }
+
+    /* Zebra stripe on rows */
+    tbody tr:nth-child(even) td.field,
+    tbody tr:nth-child(even) td.dtype,
+    tbody tr:nth-child(even) td.desc {
+      background-color: #eaf4fb;
+    }
+
+    tbody tr:nth-child(odd) td.field,
+    tbody tr:nth-child(odd) td.dtype,
+    tbody tr:nth-child(odd) td.desc {
+      background-color: #ffffff;
+    }
+
+    /* PK/FK badges */
+    .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .pk { background: #f39c12; color: #fff; }
+    .fk { background: #8e44ad; color: #fff; }
+    .nn { background: #27ae60; color: #fff; }
+
+    /* Print styles */
+    @media print {
+      body { padding: 20px; font-size: 11px; }
+      .cover { page-break-after: always; }
+      .tbl-wrap { page-break-inside: avoid; }
+      @page { margin: 1.5cm; size: A4 portrait; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════════ -->
+<div class="cover">
+  <h1>SmartPaw-Tel</h1>
+  <h2>Data Dictionary</h2>
+  <hr />
+  <p style="font-size:13px; color:#333; margin-bottom:8px;">
+    A Cross-Platform Verified Pet Home-Sitter Management and Pet Safety<br/>
+    Assurance System with AI-Assisted Compatibility Matching<br/>
+    and Emergency Blood Donor Matching
+  </p>
+  <br/>
+  <div class="meta">
+    <p><strong>Database:</strong> SmartPawTelDB &nbsp;|&nbsp; <strong>Platform:</strong> SQL Server 2019+</p>
+    <p><strong>Total Tables:</strong> 14 &nbsp;|&nbsp; <strong>Version:</strong> 2.0.0 &nbsp;|&nbsp; <strong>Date:</strong> June 15, 2026</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 01 — USERS
+══════════════════════════════════════════════════ -->
+<div class="section-title">01 &nbsp;Users</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="9">Users</td>
+      <td class="field">UserID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key uniquely identifying each system user.</td>
+    </tr>
+    <tr>
+      <td class="field">FullName <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(150)</td>
+      <td class="desc">Full legal name of the user.</td>
+    </tr>
+    <tr>
+      <td class="field">Email <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(200)</td>
+      <td class="desc">Unique email address used for login and communication.</td>
+    </tr>
+    <tr>
+      <td class="field">PasswordHash <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(512)</td>
+      <td class="desc">BCrypt-hashed password. Never stored as plain text.</td>
+    </tr>
+    <tr>
+      <td class="field">PhoneNumber</td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Contact number of the user (optional).</td>
+    </tr>
+    <tr>
+      <td class="field">Address</td>
+      <td class="dtype">NVARCHAR(300)</td>
+      <td class="desc">Residential or business address of the user.</td>
+    </tr>
+    <tr>
+      <td class="field">Role <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Access role. Values: <em>Admin</em>, <em>Owner</em>, <em>Sitter</em>. Default: Owner.</td>
+    </tr>
+    <tr>
+      <td class="field">Status <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Account status. Values: <em>Active</em>, <em>Inactive</em>. Default: Active.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the user record was created. Default: GETUTCDATE().</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 02 — PETS
+══════════════════════════════════════════════════ -->
+<div class="section-title">02 &nbsp;Pets</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="12">Pets</td>
+      <td class="field">PetID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key uniquely identifying each pet.</td>
+    </tr>
+    <tr>
+      <td class="field">OwnerID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. Identifies the pet's owner. CASCADE on delete/update.</td>
+    </tr>
+    <tr>
+      <td class="field">PetName <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">Name of the pet.</td>
+    </tr>
+    <tr>
+      <td class="field">Species <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Species of the pet (e.g., Dog, Cat, Bird).</td>
+    </tr>
+    <tr>
+      <td class="field">Breed</td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">Breed classification of the pet (optional).</td>
+    </tr>
+    <tr>
+      <td class="field">Gender <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(10)</td>
+      <td class="desc">Biological gender. Values: <em>Male</em>, <em>Female</em>, <em>Unknown</em>. Default: Unknown.</td>
+    </tr>
+    <tr>
+      <td class="field">Age <span class="badge nn">NN</span></td>
+      <td class="dtype">TINYINT</td>
+      <td class="desc">Age of the pet in years. Range: 0–99. Default: 0.</td>
+    </tr>
+    <tr>
+      <td class="field">Weight</td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Weight of the pet in kilograms. Must be greater than 0 if provided.</td>
+    </tr>
+    <tr>
+      <td class="field">Temperament</td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">Behavioral traits of the pet (e.g., Playful, Aggressive, Calm).</td>
+    </tr>
+    <tr>
+      <td class="field">MedicalCondition</td>
+      <td class="dtype">NVARCHAR(500)</td>
+      <td class="desc">Known illnesses, allergies, or special health notes.</td>
+    </tr>
+    <tr>
+      <td class="field">BloodType</td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Pet blood type (e.g., DEA 1.1 Positive). Used for blood donor matching.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the pet record was created.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 03 — PETSITTERS
+══════════════════════════════════════════════════ -->
+<div class="section-title">03 &nbsp;PetSitters</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="9">PetSitters</td>
+      <td class="field">SitterID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each sitter profile.</td>
+    </tr>
+    <tr>
+      <td class="field">UserID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. One-to-one relationship (unique constraint). CASCADE on delete/update.</td>
+    </tr>
+    <tr>
+      <td class="field">ExperienceYears <span class="badge nn">NN</span></td>
+      <td class="dtype">TINYINT</td>
+      <td class="desc">Total years of pet-sitting experience. Default: 0.</td>
+    </tr>
+    <tr>
+      <td class="field">Specialization</td>
+      <td class="dtype">NVARCHAR(300)</td>
+      <td class="desc">Animals or services the sitter specializes in (e.g., Dogs, Cats, Exotic Pets).</td>
+    </tr>
+    <tr>
+      <td class="field">Certifications</td>
+      <td class="dtype">NVARCHAR(500)</td>
+      <td class="desc">List of relevant certifications held by the sitter.</td>
+    </tr>
+    <tr>
+      <td class="field">AvailabilityStatus <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Current availability. Values: <em>Available</em>, <em>Unavailable</em>, <em>On Assignment</em>. Default: Available.</td>
+    </tr>
+    <tr>
+      <td class="field">VerificationStatus <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Admin verification state. Values: <em>Pending</em>, <em>Verified</em>, <em>Rejected</em>. Default: Pending.</td>
+    </tr>
+    <tr>
+      <td class="field">Rating <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(3,2)</td>
+      <td class="desc">Average star rating from reviews. Range: 0.00–5.00. Default: 0.00.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the sitter profile was created.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 04 — PETHOTELS
+══════════════════════════════════════════════════ -->
+<div class="section-title">04 &nbsp;PetHotels</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="10">PetHotels</td>
+      <td class="field">HotelID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each hotel record.</td>
+    </tr>
+    <tr>
+      <td class="field">HotelName <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(200)</td>
+      <td class="desc">Registered name of the pet hotel or boarding facility.</td>
+    </tr>
+    <tr>
+      <td class="field">Address <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(300)</td>
+      <td class="desc">Physical address of the hotel.</td>
+    </tr>
+    <tr>
+      <td class="field">Latitude</td>
+      <td class="dtype">DECIMAL(10,7)</td>
+      <td class="desc">GPS latitude coordinate. Range: –90.0 to 90.0.</td>
+    </tr>
+    <tr>
+      <td class="field">Longitude</td>
+      <td class="dtype">DECIMAL(10,7)</td>
+      <td class="desc">GPS longitude coordinate. Range: –180.0 to 180.0.</td>
+    </tr>
+    <tr>
+      <td class="field">ContactNumber</td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Hotel contact phone number.</td>
+    </tr>
+    <tr>
+      <td class="field">Email</td>
+      <td class="dtype">NVARCHAR(200)</td>
+      <td class="desc">Hotel email address for inquiries.</td>
+    </tr>
+    <tr>
+      <td class="field">Description</td>
+      <td class="dtype">NVARCHAR(1000)</td>
+      <td class="desc">Short description of the hotel's services and facilities.</td>
+    </tr>
+    <tr>
+      <td class="field">Status <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Operational status. Values: <em>Active</em>, <em>Inactive</em>, <em>Suspended</em>. Default: Active.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the hotel record was registered.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 05 — BOOKINGS
+══════════════════════════════════════════════════ -->
+<div class="section-title">05 &nbsp;Bookings</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="13">Bookings</td>
+      <td class="field">BookingID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each booking transaction.</td>
+    </tr>
+    <tr>
+      <td class="field">OwnerID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The owner who made the booking.</td>
+    </tr>
+    <tr>
+      <td class="field">PetID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Pets.PetID. The pet included in the booking.</td>
+    </tr>
+    <tr>
+      <td class="field">SitterID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References PetSitters.SitterID. The assigned sitter for this booking.</td>
+    </tr>
+    <tr>
+      <td class="field">HotelID <span class="badge fk">FK</span></td>
+      <td class="dtype">INT (Nullable)</td>
+      <td class="desc">References PetHotels.HotelID. Optional — only set for hotel-based bookings. SET NULL on hotel delete.</td>
+    </tr>
+    <tr>
+      <td class="field">ServiceType <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Type of service booked. Values: <em>Pet Sitting</em>, <em>Pet Boarding</em>, <em>Dog Walking</em>, <em>Medical Assistance</em>, <em>Hotel Stay</em>, <em>Grooming</em>. Default: Pet Sitting.</td>
+    </tr>
+    <tr>
+      <td class="field">BookingDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the booking was submitted.</td>
+    </tr>
+    <tr>
+      <td class="field">StartDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATE</td>
+      <td class="desc">Start date of the service period.</td>
+    </tr>
+    <tr>
+      <td class="field">EndDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATE</td>
+      <td class="desc">End date of the service period. Must be ≥ StartDate.</td>
+    </tr>
+    <tr>
+      <td class="field">Status <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(30)</td>
+      <td class="desc">Booking lifecycle state. Values: <em>Pending</em>, <em>Approved</em>, <em>In Progress</em>, <em>Completed</em>, <em>Cancelled</em>, <em>Rejected</em>. Default: Pending.</td>
+    </tr>
+    <tr>
+      <td class="field">TotalAmount <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(10,2)</td>
+      <td class="desc">Total cost of the booking in Philippine Peso. Must be ≥ 0. Default: 0.00.</td>
+    </tr>
+    <tr>
+      <td class="field">Notes</td>
+      <td class="dtype">NVARCHAR(1000)</td>
+      <td class="desc">Optional special instructions or remarks from the owner.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the booking record was created.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 06 — PAYMENTS
+══════════════════════════════════════════════════ -->
+<div class="section-title">06 &nbsp;Payments</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="8">Payments</td>
+      <td class="field">PaymentID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each payment record.</td>
+    </tr>
+    <tr>
+      <td class="field">BookingID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Bookings.BookingID. One-to-one (unique constraint). CASCADE on delete/update.</td>
+    </tr>
+    <tr>
+      <td class="field">Amount <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(10,2)</td>
+      <td class="desc">Amount paid. Must be greater than 0.</td>
+    </tr>
+    <tr>
+      <td class="field">PaymentMethod <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Mode of payment. Values: <em>Cash</em>, <em>Credit Card</em>, <em>Debit Card</em>, <em>GCash</em>, <em>Maya</em>, <em>Bank Transfer</em>, <em>PayPal</em>.</td>
+    </tr>
+    <tr>
+      <td class="field">ReferenceNumber</td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">Transaction reference number from the payment gateway (optional).</td>
+    </tr>
+    <tr>
+      <td class="field">PaymentStatus <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Payment state. Values: <em>Pending</em>, <em>Successful</em>, <em>Failed</em>, <em>Refunded</em>. Default: Pending.</td>
+    </tr>
+    <tr>
+      <td class="field">PaymentDate</td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when payment was confirmed (nullable until processed).</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the payment record was created.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 07 — REVIEWS
+══════════════════════════════════════════════════ -->
+<div class="section-title">07 &nbsp;Reviews</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="7">Reviews</td>
+      <td class="field">ReviewID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each review.</td>
+    </tr>
+    <tr>
+      <td class="field">BookingID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Bookings.BookingID. One review per booking (unique constraint). CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">OwnerID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The owner who submitted the review.</td>
+    </tr>
+    <tr>
+      <td class="field">SitterID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References PetSitters.SitterID. The sitter being reviewed.</td>
+    </tr>
+    <tr>
+      <td class="field">Rating <span class="badge nn">NN</span></td>
+      <td class="dtype">TINYINT</td>
+      <td class="desc">Star rating given by the owner. Range: 1–5.</td>
+    </tr>
+    <tr>
+      <td class="field">Comment</td>
+      <td class="dtype">NVARCHAR(2000)</td>
+      <td class="desc">Detailed written feedback from the owner (optional).</td>
+    </tr>
+    <tr>
+      <td class="field">ReviewDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the review was submitted. Default: GETUTCDATE().</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 08 — BLOODDONORS
+══════════════════════════════════════════════════ -->
+<div class="section-title">08 &nbsp;BloodDonors</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="6">BloodDonors</td>
+      <td class="field">DonorID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each blood donor record.</td>
+    </tr>
+    <tr>
+      <td class="field">PetID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Pets.PetID. One donor record per pet (unique constraint). CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">BloodType <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Blood type of the donor pet (e.g., DEA 1.1 Positive, A, B).</td>
+    </tr>
+    <tr>
+      <td class="field">AvailabilityStatus <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Donor readiness. Values: <em>Available</em>, <em>Unavailable</em>, <em>Recently Donated</em>. Default: Available.</td>
+    </tr>
+    <tr>
+      <td class="field">Location <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(300)</td>
+      <td class="desc">Current location or city of the donor pet for proximity matching.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the donor was registered.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 09 — EMERGENCYREQUESTS
+══════════════════════════════════════════════════ -->
+<div class="section-title">09 &nbsp;EmergencyRequests</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="8">Emergency&shy;Requests</td>
+      <td class="field">RequestID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each emergency blood request.</td>
+    </tr>
+    <tr>
+      <td class="field">PetID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Pets.PetID. The pet in need of blood. CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">BloodTypeNeeded <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(50)</td>
+      <td class="desc">Required blood type for the recipient pet.</td>
+    </tr>
+    <tr>
+      <td class="field">Location <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(300)</td>
+      <td class="desc">Location where the pet and owner are currently situated.</td>
+    </tr>
+    <tr>
+      <td class="field">ContactNumber <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Phone number of the owner for rapid coordination with matched donors.</td>
+    </tr>
+    <tr>
+      <td class="field">RequestDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the emergency was reported.</td>
+    </tr>
+    <tr>
+      <td class="field">Status <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Request state. Values: <em>Pending</em>, <em>Searching</em>, <em>Matched</em>, <em>Completed</em>, <em>Cancelled</em>. Default: Pending.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the record was inserted.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 10 — DONORMATCHES
+══════════════════════════════════════════════════ -->
+<div class="section-title">10 &nbsp;DonorMatches</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="7">DonorMatches</td>
+      <td class="field">MatchID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each donor-request match record.</td>
+    </tr>
+    <tr>
+      <td class="field">RequestID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References EmergencyRequests.RequestID. CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">DonorID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References BloodDonors.DonorID. The matched donor pet.</td>
+    </tr>
+    <tr>
+      <td class="field">MatchScore</td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">AI-calculated compatibility score (0–100) based on blood type and proximity.</td>
+    </tr>
+    <tr>
+      <td class="field">DistanceKM</td>
+      <td class="dtype">DECIMAL(8,3)</td>
+      <td class="desc">Calculated distance in kilometers between donor and recipient locations.</td>
+    </tr>
+    <tr>
+      <td class="field">Status <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">Match status. Values: <em>Pending</em>, <em>Confirmed</em>, <em>Declined</em>, <em>Completed</em>. Default: Pending.</td>
+    </tr>
+    <tr>
+      <td class="field">MatchedDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the match was generated.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 11 — COMPATIBILITYMATCHES
+══════════════════════════════════════════════════ -->
+<div class="section-title">11 &nbsp;CompatibilityMatches</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="10">Compatibility&shy;Matches</td>
+      <td class="field">MatchID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each AI match result.</td>
+    </tr>
+    <tr>
+      <td class="field">PetID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Pets.PetID. The pet being evaluated. CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">SitterID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References PetSitters.SitterID. The sitter being evaluated.</td>
+    </tr>
+    <tr>
+      <td class="field">BreedScore <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Score based on sitter's experience with the pet's breed. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">TemperamentScore <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Score based on compatibility of pet temperament and sitter skills. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">MedicalCareScore <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Score measuring sitter's ability to manage the pet's medical needs. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">DistanceScore <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Score based on proximity between pet owner and sitter locations. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">ExperienceScore <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Score derived from total sitter experience years and overall rating. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">TotalMatchPercentage <span class="badge nn">NN</span></td>
+      <td class="dtype">DECIMAL(5,2)</td>
+      <td class="desc">Weighted average of all five dimension scores. Range: 0–100.</td>
+    </tr>
+    <tr>
+      <td class="field">RecommendationLevel <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(20)</td>
+      <td class="desc">AI classification. Values: <em>Low</em>, <em>Moderate</em>, <em>High</em>, <em>Excellent</em>. Default: Low.</td>
+    </tr>
+  </tbody>
+</table>
+<table style="margin-top:0;">
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <tbody>
+    <tr>
+      <td class="cname">Compatibility&shy;Matches</td>
+      <td class="field">GeneratedDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the AI match was generated.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 12 — NOTIFICATIONS
+══════════════════════════════════════════════════ -->
+<div class="section-title">12 &nbsp;Notifications</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="6">Notifications</td>
+      <td class="field">NotificationID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each notification.</td>
+    </tr>
+    <tr>
+      <td class="field">UserID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The recipient of the notification. CASCADE on delete.</td>
+    </tr>
+    <tr>
+      <td class="field">Title <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(200)</td>
+      <td class="desc">Short notification headline displayed on the notification bell/feed.</td>
+    </tr>
+    <tr>
+      <td class="field">Message <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(1000)</td>
+      <td class="desc">Full notification body text with details or action prompts.</td>
+    </tr>
+    <tr>
+      <td class="field">IsRead <span class="badge nn">NN</span></td>
+      <td class="dtype">BIT</td>
+      <td class="desc">Read/unread flag. 0 = Unread, 1 = Read. Default: 0. Used for badge counts.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the notification was generated.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 13 — MESSAGES
+══════════════════════════════════════════════════ -->
+<div class="section-title">13 &nbsp;Messages</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="6">Messages</td>
+      <td class="field">MessageID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each chat message.</td>
+    </tr>
+    <tr>
+      <td class="field">SenderID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The user sending the message. Must differ from ReceiverID.</td>
+    </tr>
+    <tr>
+      <td class="field">ReceiverID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The user receiving the message.</td>
+    </tr>
+    <tr>
+      <td class="field">MessageText <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(4000)</td>
+      <td class="desc">Full text content of the message.</td>
+    </tr>
+    <tr>
+      <td class="field">SentDate <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the message was sent.</td>
+    </tr>
+    <tr>
+      <td class="field">IsRead <span class="badge nn">NN</span></td>
+      <td class="dtype">BIT</td>
+      <td class="desc">Message read flag. 0 = Unread, 1 = Read by receiver. Default: 0.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     TABLE 14 — AUDITLOGS
+══════════════════════════════════════════════════ -->
+<div class="section-title">14 &nbsp;AuditLogs</div>
+<div class="tbl-wrap">
+<table>
+  <colgroup>
+    <col class="col-name"/><col class="col-field"/><col class="col-type"/><col class="col-desc"/>
+  </colgroup>
+  <thead>
+    <tr><th>Collection Name</th><th>Field Name</th><th>Data Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cname" rowspan="6">AuditLogs</td>
+      <td class="field">LogID <span class="badge pk">PK</span></td>
+      <td class="dtype">INT (IDENTITY)</td>
+      <td class="desc">Auto-incremented primary key for each audit entry.</td>
+    </tr>
+    <tr>
+      <td class="field">UserID <span class="badge fk">FK</span> <span class="badge nn">NN</span></td>
+      <td class="dtype">INT</td>
+      <td class="desc">References Users.UserID. The user who triggered the action. NO ACTION on delete (logs are preserved).</td>
+    </tr>
+    <tr>
+      <td class="field">Action <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">Short action label (e.g., LOGIN, CREATE_BOOKING, UPDATE_PROFILE, DELETE_PET).</td>
+    </tr>
+    <tr>
+      <td class="field">Module <span class="badge nn">NN</span></td>
+      <td class="dtype">NVARCHAR(100)</td>
+      <td class="desc">System module where the action occurred (e.g., Bookings, Users, EmergencyRequests).</td>
+    </tr>
+    <tr>
+      <td class="field">Description</td>
+      <td class="dtype">NVARCHAR(2000)</td>
+      <td class="desc">Optional detailed narrative of what changed, including old/new values for sensitive fields.</td>
+    </tr>
+    <tr>
+      <td class="field">CreatedAt <span class="badge nn">NN</span></td>
+      <td class="dtype">DATETIME2</td>
+      <td class="desc">UTC timestamp when the activity was logged.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     LEGEND
+══════════════════════════════════════════════════ -->
+<div style="margin-top:40px; padding:14px 18px; background:#eaf4fb; border-left:4px solid #2471a3; font-size:11px;">
+  <strong>Legend:</strong> &nbsp;
+  <span class="badge pk">PK</span> Primary Key &nbsp;&nbsp;
+  <span class="badge fk">FK</span> Foreign Key &nbsp;&nbsp;
+  <span class="badge nn">NN</span> NOT NULL &nbsp;&nbsp;
+  <em>All timestamps use UTC via GETUTCDATE(). Identity columns start at 1 and increment by 1.</em>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="frontend/frontend.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="SmartPaw-tel.AppHost/SmartPaw-tel.AppHost.csproj" />
+  <Project Path="SmartPaw-tel.Server/SmartPaw-tel.Server.csproj" />
+</Solution>
